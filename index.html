@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoltEngine — Battery Guard &amp; Health Monitor for Android</title>
+<meta name="description" content="VoltEngine is a local-only battery charge-range alarm and health monitor for Android. Zero INTERNET permission, 100% on-device storage, no ads, no account.">
+<meta name="theme-color" content="#05070d">
+<style>
+  :root {
+    --bg: #05070d;
+    --bg-2: #080c17;
+    --surface: rgba(13, 19, 34, .82);
+    --surface-2: rgba(17, 25, 44, .65);
+    --border: rgba(120, 170, 255, .14);
+    --border-strong: rgba(120, 190, 255, .30);
+    --text: #e7eefb;
+    --muted: #93a4c0;
+    --cyan: #4de3ff;
+    --violet: #a46bff;
+    --mint: #5cf2c8;
+    --radius: 18px;
+    --maxw: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(36, 145, 210, .20), transparent 60%),
+      radial-gradient(800px 520px at 96% 12%, rgba(105, 55, 205, .22), transparent 62%),
+      var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(14px);
+    background: rgba(5, 7, 13, .72);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; padding: 10px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 800; letter-spacing: .2px; font-size: 1.12rem; text-decoration: none; }
+  .brand:hover { text-decoration: none; }
+  .brand svg { width: 30px; height: 30px; display: block; }
+  nav.links { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; }
+  nav.links a { color: var(--muted); font-size: .95rem; font-weight: 600; padding: 6px 2px; }
+  nav.links a:hover { color: var(--text); text-decoration: none; }
+
+  /* Hero */
+  .hero { padding: 74px 0 42px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 44px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin: 0 0 16px; padding: 6px 12px;
+    border: 1px solid var(--border-strong); border-radius: 999px;
+    color: var(--cyan); font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    background: rgba(77, 227, 255, .06);
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+  h1 { margin: 0 0 10px; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.08; letter-spacing: -.02em; font-weight: 850; }
+  .tagline { margin: 0 0 18px; font-size: clamp(1.05rem, 2.2vw, 1.3rem); font-weight: 700; color: #cfe0f7; }
+  .tagline .sep { color: var(--cyan); }
+  .lede { margin: 0 0 26px; color: var(--muted); max-width: 56ch; font-size: 1.02rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-weight: 750; font-size: .96rem; border: 1px solid var(--border-strong); color: var(--text); background: var(--surface); transition: border-color .15s ease, transform .15s ease; }
+  .btn:hover { text-decoration: none; border-color: var(--cyan); transform: translateY(-1px); }
+  .btn.primary { background: linear-gradient(135deg, #35c9f2, #7c6bff); border-color: transparent; color: #04101c; }
+  .btn.primary:hover { filter: brightness(1.06); }
+
+  /* Hero art card */
+  .hero-art { position: relative; display: flex; justify-content: center; }
+  .hero-art .shield-card {
+    width: min(320px, 78vw); aspect-ratio: 1; border-radius: 28%;
+    background: radial-gradient(circle at 50% 45%, #0a1a2a 0%, #04070f 70%);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 0 90px rgba(64, 190, 255, .22), inset 0 0 50px rgba(120, 90, 255, .12);
+    display: grid; place-items: center; padding: 10%;
+  }
+  .hero-art svg { width: 100%; height: 100%; filter: drop-shadow(0 0 18px rgba(77, 227, 255, .45)); }
+
+  /* Trust pills */
+  .pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 8px 0 0; }
+  .pill {
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 18px; background: var(--surface);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .pill .k { font-size: 1.45rem; font-weight: 850; background: linear-gradient(135deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.15; }
+  .pill .v { font-size: .9rem; color: var(--muted); }
+  .pill .v strong { display: block; color: var(--text); font-size: .96rem; margin-bottom: 2px; }
+
+  section { padding: 54px 0 8px; }
+  .section-head { margin-bottom: 26px; }
+  .kicker { margin: 0 0 8px; color: var(--cyan); font-weight: 750; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
+  h2 { margin: 0; font-size: clamp(1.6rem, 3.4vw, 2.15rem); letter-spacing: -.015em; line-height: 1.2; }
+  .section-sub { margin: 10px 0 0; color: var(--muted); max-width: 68ch; }
+
+  /* Feature grid */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 20px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .card:hover { border-color: var(--border-strong); }
+  .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(77, 227, 255, .14), rgba(164, 107, 255, .16)); border: 1px solid var(--border); }
+  .ico svg { width: 22px; height: 22px; stroke: var(--cyan); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 2px 0 0; font-size: 1.08rem; letter-spacing: -.005em; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .card p strong { color: #c7d6ec; font-weight: 650; }
+
+  /* Security band */
+  .band {
+    margin-top: 10px; border-radius: 24px; border: 1px solid var(--border-strong);
+    background:
+      radial-gradient(600px 300px at 0% 0%, rgba(77, 227, 255, .12), transparent 60%),
+      radial-gradient(600px 300px at 100% 100%, rgba(164, 107, 255, .14), transparent 60%),
+      var(--surface);
+    padding: 34px clamp(20px, 4vw, 40px);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; align-items: start;
+  }
+  .band h2 { margin-bottom: 12px; }
+  .band p { color: var(--muted); margin: 0 0 12px; }
+  .check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .check-list li { display: flex; gap: 10px; align-items: flex-start; color: #cbd8ec; font-size: .95rem; }
+  .check-list svg { flex: 0 0 auto; width: 19px; height: 19px; margin-top: 3px; stroke: var(--mint); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .perm-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  .perm-table th, .perm-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .perm-table th { color: var(--muted); font-weight: 650; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+  .perm-table td:first-child { color: #d7e4f6; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; white-space: nowrap; }
+  .perm-table tr:last-child td { border-bottom: 0; }
+  .zero { font-size: clamp(2.6rem, 6vw, 4rem); font-weight: 850; line-height: 1; background: linear-gradient(135deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .also { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .chip { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: #c6d4ea; font-size: .86rem; }
+
+  /* Contact */
+  .contact { margin: 54px 0 0; border-radius: 24px; border: 1px solid var(--border); background: var(--surface); padding: 32px clamp(20px, 4vw, 38px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+  .contact h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); margin-bottom: 6px; }
+  .contact p { margin: 0; color: var(--muted); }
+  .mail { font-weight: 750; font-size: 1.02rem; word-break: break-all; }
+
+  footer { margin-top: 50px; border-top: 1px solid var(--border); padding: 26px 0 40px; color: var(--muted); font-size: .88rem; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
+  .foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot a { color: var(--muted); }
+  .foot a:hover { color: var(--text); }
+
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; padding-top: 48px; gap: 30px; }
+    .hero-art { order: -1; }
+    .hero-art .shield-card { width: min(220px, 56vw); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .band { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .pills { grid-template-columns: 1fr; }
+    nav.links { gap: 4px 14px; }
+    section { padding-top: 42px; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="VoltEngine home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5cf2c8"/><stop offset=".5" stop-color="#4de3ff"/><stop offset="1" stop-color="#a46bff"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4 55 13v18c0 14-9.3 23.5-23 29C18.3 54.5 9 45 9 31V13Z" fill="none" stroke="url(#lg)" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M35 16 22 36h9l-3 14 14-21h-9Z" fill="url(#lg)"/>
+      </svg>
+      VoltEngine
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Local-only Android utility · Built for Seeker</p>
+      <h1 id="hero-title">VoltEngine</h1>
+      <p class="tagline">Battery Guard &amp; Health Monitor for Android <span class="sep">·</span> Zero Internet Permission</p>
+      <p class="lede">Charge-range alarms, a live power and temperature monitor, honest battery-health estimates and a tiny floating mascot — all running entirely on your phone. VoltEngine has no INTERNET permission at all, so your data cannot leave the device.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#features">Explore features</a>
+        <a class="btn" href="privacy.html">Privacy Policy</a>
+        <a class="btn" href="terms.html">Terms of Use</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="shield-card">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="hero-lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5cf2c8"/><stop offset=".45" stop-color="#4de3ff"/><stop offset="1" stop-color="#a46bff"/>
+            </linearGradient>
+          </defs>
+          <path d="M100 16 172 42v56c0 44-29 74-72 91-43-17-72-47-72-91V42Z" fill="none" stroke="url(#hero-lg)" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M100 42 150 60v38c0 30-19 51-50 63-31-12-50-33-50-63V60Z" fill="none" stroke="url(#hero-lg)" stroke-width="2.2" opacity=".45"/>
+          <circle cx="100" cy="104" r="42" fill="none" stroke="url(#hero-lg)" stroke-width="8" stroke-dasharray="200 64" stroke-linecap="round" transform="rotate(-112 100 104)"/>
+          <path d="M108 60 77 112h26l-9 40 40-61h-26Z" fill="url(#hero-lg)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="pills" role="list" aria-label="Key privacy facts">
+    <div class="pill" role="listitem">
+      <div class="k">0</div>
+      <div class="v"><strong>INTERNET permission</strong>No network access exists in the app — uploads are technically impossible.</div>
+    </div>
+    <div class="pill" role="listitem">
+      <div class="k">100%</div>
+      <div class="v"><strong>On-device storage</strong>Settings, charge history and check-in data never leave your phone.</div>
+    </div>
+    <div class="pill" role="listitem">
+      <div class="k">5</div>
+      <div class="v"><strong>Minimal permissions</strong>Only alarms, notifications, boot restore, foreground monitoring and vibration.</div>
+    </div>
+  </div>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="section-head">
+      <p class="kicker">What it does</p>
+      <h2 id="features-title">Everything you need to look after your battery</h2>
+      <p class="section-sub">VoltEngine does one job well: it helps your battery last longer, without asking for anything it does not need.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V7Z"/><path d="M12 8v4l3 2"/></svg>
+        </div>
+        <h3>Charge-range alarms</h3>
+        <p>Pick the range you want with a two-handle slider (<strong>20%–80%</strong> by default) and switch the upper and lower alarms on or off independently. Alarms keep working with the screen off, and the current level, temperature, voltage and charging wattage are shown on one screen.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/><path d="M12 2v1"/></svg>
+        </div>
+        <h3>+10% reminders</h3>
+        <p>Still plugged in above your upper limit? VoltEngine rings once more at every <strong>+10% step</strong> (80% → 90% → 100%) with the same calm policy: a silent banner and at most three rings, no looping tone. Moving either slider re-arms that limit.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 4 14 2.5-7h5"/></svg>
+        </div>
+        <h3>Live power &amp; temperature monitor</h3>
+        <p>A real-time signed wattage sparkline (<strong>+W charging, −W draining</strong>) and a temperature sparkline covering the last 30 minutes. Tap either chart for 2 / 10 / 30-minute ranges, averages, min/max and a draggable crosshair — plus RAM usage and CPU clock read straight from the device.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M9 15h2v2H9z"/></svg>
+        </div>
+        <h3>Estimated health &amp; calendar</h3>
+        <p>Android's own battery status (health, temperature, voltage, cycle count when reported) is shown separately from an <strong>estimated health</strong> value calculated from charging sessions recorded on this phone. The monthly charging calendar and daily summaries show how much you charged each day — and values the device does not report say so instead of being made up.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M9 7.5c.6.8 1.6 1.3 3 1.3s2.4-.5 3-1.3"/></svg>
+        </div>
+        <h3>VoltBuddy</h3>
+        <p>A little 3D battery mascot drifting over the app. Its body and face follow the charge level and it blushes while charging. One check-in a day earns <strong>1–10 points</strong> to unlock body colours, hats, hand props and shoes at fixed prices. No purchase, no ads, no gacha — and you can switch it off in Settings.</p>
+      </article>
+
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 12h3l-1.6 3.2-2.4 0 1.5-3.2"/></svg>
+        </div>
+        <h3>1×1 home widget</h3>
+        <p>One tiny home-screen cell — the same space as an app icon — showing the battery percentage with a bolt badge while charging. Optionally add a single line with wattage, temperature or alarm range, on a transparent, dark or light background.</p>
+      </article>
+    </div>
+
+    <div class="also" aria-label="Also included">
+      <span class="chip">OLED-black dark &amp; light theme</span>
+      <span class="chip">English · 한국어 · 简体中文 · 繁體中文 · 日本語</span>
+      <span class="chip">Dead-pixel, touch &amp; sensor check tab</span>
+      <span class="chip">No ads</span>
+      <span class="chip">No account or sign-in</span>
+    </div>
+  </section>
+
+  <section id="privacy" aria-labelledby="privacy-title">
+    <div class="band">
+      <div>
+        <p class="kicker">Security by absence</p>
+        <h2 id="privacy-title">No INTERNET permission. Nothing to send.</h2>
+        <p>VoltEngine does not declare the Android <code>INTERNET</code> permission. That is not a setting you have to trust — without the permission the operating system blocks any network connection the app could attempt.</p>
+        <p>Everything is stored locally on your device: settings, alarm ranges, charge sessions, calendar history, VoltBuddy check-ins, points and unlocked items. There is no analytics, no advertising SDK and no account.</p>
+        <p><a href="privacy.html">Read the full Privacy Policy →</a></p>
+      </div>
+      <div>
+        <div class="zero">0</div>
+        <p>network permissions · 0 trackers · 0 accounts</p>
+        <table class="perm-table" aria-label="Permissions declared by VoltEngine">
+          <thead><tr><th>Permission</th><th>Why it is needed</th></tr></thead>
+          <tbody>
+            <tr><td>FOREGROUND_SERVICE</td><td>Keeps battery monitoring running while the screen is off</td></tr>
+            <tr><td>FOREGROUND_SERVICE_SPECIAL_USE</td><td>Declares the continuous battery-monitoring service type on Android 14+</td></tr>
+            <tr><td>POST_NOTIFICATIONS</td><td>Shows charge-range alarms and a silent status banner</td></tr>
+            <tr><td>RECEIVE_BOOT_COMPLETED</td><td>Restores your alarms after a reboot</td></tr>
+            <tr><td>VIBRATE</td><td>Vibrates on alarms when your sound profile is silent or vibrate</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="contact">
+      <div>
+        <h2 id="contact-title">Questions, bug reports or feature requests?</h2>
+        <p>Send a message and we will get back to you.</p>
+      </div>
+      <div class="mail"><a href="mailto:[your-support-email@example.com]">[your-support-email@example.com]</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 VoltEngine. Built for Android 14+ (arm64-v8a) and the Solana Seeker.</div>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

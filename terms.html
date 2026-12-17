@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use — VoltEngine</title>
+<meta name="description" content="VoltEngine Terms of Use: utility purpose, estimates are reference values based on device measurements, warranty and liability disclaimers, open-source and copyright notices.">
+<meta name="theme-color" content="#05070d">
+<style>
+  :root {
+    --bg: #05070d;
+    --surface: rgba(13, 19, 34, .82);
+    --border: rgba(120, 170, 255, .14);
+    --border-strong: rgba(120, 190, 255, .30);
+    --text: #e7eefb;
+    --muted: #93a4c0;
+    --cyan: #4de3ff;
+    --violet: #a46bff;
+    --mint: #5cf2c8;
+    --radius: 18px;
+    --maxw: 1200px;
+    --readw: 860px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(36, 145, 210, .20), transparent 60%),
+      radial-gradient(800px 520px at 96% 12%, rgba(105, 55, 205, .22), transparent 62%),
+      var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: 100%; max-width: var(--readw); margin: 0 auto; padding: 0 22px; }
+  .barwrap { max-width: var(--maxw); }
+
+  header {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(14px);
+    background: rgba(5, 7, 13, .72);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; padding: 10px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 800; letter-spacing: .2px; font-size: 1.12rem; text-decoration: none; }
+  .brand:hover { text-decoration: none; }
+  .brand svg { width: 30px; height: 30px; display: block; }
+  nav.links { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; }
+  nav.links a { color: var(--muted); font-size: .95rem; font-weight: 600; padding: 6px 2px; }
+  nav.links a:hover { color: var(--text); text-decoration: none; }
+  nav.links a[aria-current="page"] { color: var(--text); }
+
+  .page-head { padding: 54px 0 14px; }
+  .kicker { margin: 0 0 8px; color: var(--cyan); font-weight: 750; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { margin: 0 0 10px; font-size: clamp(2rem, 4.6vw, 2.9rem); line-height: 1.15; letter-spacing: -.02em; }
+  .meta { margin: 0; color: var(--muted); font-size: .92rem; }
+
+  .summary {
+    margin: 26px 0 8px; border-radius: 20px; border: 1px solid var(--border-strong);
+    background:
+      radial-gradient(500px 240px at 0% 0%, rgba(77, 227, 255, .12), transparent 60%),
+      radial-gradient(500px 240px at 100% 100%, rgba(164, 107, 255, .14), transparent 60%),
+      var(--surface);
+    padding: 26px clamp(20px, 4vw, 32px);
+  }
+  .summary h2 { margin: 0 0 12px; font-size: 1.18rem; letter-spacing: 0; }
+  .summary ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .summary li { display: flex; gap: 10px; align-items: flex-start; color: #cbd8ec; font-size: .96rem; }
+  .summary li svg { flex: 0 0 auto; width: 19px; height: 19px; margin-top: 4px; stroke: var(--mint); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  main.article { padding-bottom: 30px; }
+  .article h2 { margin: 40px 0 10px; font-size: 1.34rem; letter-spacing: -.01em; line-height: 1.3; }
+  .article h3 { margin: 26px 0 6px; font-size: 1.06rem; }
+  .article p { margin: 0 0 12px; color: #c4d1e6; }
+  .article ul, .article ol { margin: 0 0 14px; padding-left: 22px; color: #c4d1e6; }
+  .article li { margin: 4px 0; }
+  .article strong { color: var(--text); font-weight: 680; }
+  .article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: rgba(120, 170, 255, .10); border: 1px solid var(--border); border-radius: 6px; padding: 1px 5px; color: #dceaff; }
+  .note {
+    margin: 16px 0; padding: 16px 18px; border-radius: 14px;
+    border: 1px solid var(--border); border-left: 3px solid var(--cyan);
+    background: rgba(77, 227, 255, .05); color: #c9d8ed; font-size: .95rem;
+  }
+  .note p:last-child { margin-bottom: 0; }
+
+  .contact-card { margin: 40px 0 10px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); padding: 26px clamp(20px, 4vw, 32px); }
+  .contact-card h2 { margin-top: 0; }
+  .contact-card .mail { font-weight: 750; font-size: 1.02rem; word-break: break-all; }
+
+  footer { margin-top: 46px; border-top: 1px solid var(--border); padding: 26px 0 40px; color: var(--muted); font-size: .88rem; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
+  .foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot a { color: var(--muted); }
+  .foot a:hover { color: var(--text); }
+
+  @media (max-width: 640px) {
+    nav.links { gap: 4px 14px; }
+    .page-head { padding-top: 40px; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap barwrap nav">
+    <a class="brand" href="index.html" aria-label="VoltEngine home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5cf2c8"/><stop offset=".5" stop-color="#4de3ff"/><stop offset="1" stop-color="#a46bff"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4 55 13v18c0 14-9.3 23.5-23 29C18.3 54.5 9 45 9 31V13Z" fill="none" stroke="url(#lg)" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M35 16 22 36h9l-3 14 14-21h-9Z" fill="url(#lg)"/>
+      </svg>
+      VoltEngine
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#features">Features</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html" aria-current="page">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article">
+
+  <div class="page-head">
+    <p class="kicker">Legal</p>
+    <h1>Terms of Use</h1>
+    <p class="meta">Effective date: December 17, 2026 · Applies to the VoltEngine Android app (<code>com.voltengine.app</code>) and this website.</p>
+  </div>
+
+  <div class="summary">
+    <h2>In short</h2>
+    <ul>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span><strong>VoltEngine is a utility.</strong> It provides battery charge-range alarms, monitoring and informational estimates to help you take care of your phone's battery.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span><strong>Estimates are reference values.</strong> Estimated battery health, charging time and other calculated figures are derived from measurements reported by your device and may differ from actual results.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span><strong>Provided “as is”.</strong> The app comes without warranties, and alarms should not be relied on as the only safeguard for your device.</span>
+      </li>
+    </ul>
+  </div>
+
+  <h2>1. Acceptance of these Terms</h2>
+  <p>By installing, accessing or using the VoltEngine application or this website (together, the “Service”), you agree to these Terms of Use. If you do not agree, please do not use the Service. If you use the Service on behalf of an organisation, you confirm that you have authority to accept these Terms for that organisation.</p>
+
+  <h2>2. Purpose of the Service</h2>
+  <p>VoltEngine is a free, local-only utility app for Android that helps you look after your device's battery. It provides charge-range alarms, a live power and temperature monitor, battery-status information and informational estimates, a home-screen widget, a virtual mascot (VoltBuddy) and device-check tools. The Service is intended for personal, non-commercial use and is provided for general informational and convenience purposes only.</p>
+  <p>VoltEngine is <strong>not</strong> a medical, safety, engineering or professional diagnostic device, and it is not a substitute for the battery-management or diagnostic tools provided by your device manufacturer.</p>
+
+  <h2>3. Estimates and device-reported values are reference only</h2>
+  <p>VoltEngine shows two kinds of numbers, and tries to keep them clearly separate:</p>
+  <ul>
+    <li><strong>Device-reported values</strong> — such as battery health status, temperature, voltage and cycle count — are values that your device's operating system reports. Some devices do not report certain values; in that case the app says so instead of making a number up.</li>
+    <li><strong>Estimated values</strong> — such as estimated battery health, estimated time to reach your upper charge level, and charging wattage or history charts — are calculated on your device from measurements taken on your device. They are <strong>approximations and reference figures only</strong>, and may vary with the device, firmware, battery condition, temperature, charger, cable, usage and other factors. They are not guarantees of battery capacity, lifespan, charging time or performance.</li>
+  </ul>
+  <div class="note">
+    <p><strong>Important:</strong> charge alarms depend on Android background-execution rules, your device manufacturer's battery-optimisation settings, Do Not Disturb and notification settings. Alarms may be delayed or blocked by the operating system. Do not rely on VoltEngine alarms as the sole means of protecting your battery, device or safety.</p>
+  </div>
+
+  <h2>4. Your responsibilities</h2>
+  <p>You are responsible for using VoltEngine in accordance with the laws of your country and with your device manufacturer's instructions. You should use a suitable charger and cable, avoid exposing your device to extreme temperatures, and follow your device manufacturer's battery and safety guidance. You must not modify, reverse-engineer, redistribute or resell the app except as permitted by applicable law or by the open-source licenses described below.</p>
+
+  <h2>5. No advertising, accounts or purchases; optional tips</h2>
+  <p>VoltEngine contains no advertising, no in-app purchases, no random-item mechanisms and no user accounts. If the app displays optional support addresses (for example Solana-based tip addresses) for voluntary donations to the developer, any contribution is purely voluntary, does not purchase goods or services, does not create any obligation on the developer and is non-refundable to the extent permitted by law.</p>
+
+  <h2>6. Disclaimer of warranties</h2>
+  <p>The Service is provided <strong>“as is” and “as available”</strong>, without warranties of any kind, whether express, implied or statutory, including but not limited to warranties of merchantability, fitness for a particular purpose, accuracy, reliability, non-infringement or uninterrupted operation. To the maximum extent permitted by applicable law, the developer does not warrant that the Service will be error-free, that any alarm or notification will be delivered on time, or that any estimate, reading or measurement will be accurate or complete.</p>
+  <p>Some jurisdictions do not allow the exclusion of implied warranties, so some of the above exclusions may not apply to you. In that case, your rights under mandatory consumer-protection laws remain unaffected.</p>
+
+  <h2>7. Limitation of liability</h2>
+  <p>To the maximum extent permitted by applicable law, the developer shall not be liable for any indirect, incidental, special, consequential, exemplary or punitive damages, or for any loss of data, device damage, battery degradation, lost profits or other losses arising out of or in connection with your use of or inability to use the Service, even if advised of the possibility of such damages. Nothing in these Terms limits liability that cannot be limited under applicable law, including liability arising from intentional misconduct or gross negligence, or your mandatory rights as a consumer.</p>
+
+  <h2>8. Privacy</h2>
+  <p>VoltEngine works entirely on your device and does not request the INTERNET permission. Our handling of information is described in the <a href="privacy.html">Privacy Policy</a>, which forms part of these Terms.</p>
+
+  <h2>9. Intellectual property, open-source software and copyright</h2>
+  <p>These Terms do not grant you any ownership of the Service. All rights, title and interest in the VoltEngine name, logo, application icon, user-interface design, text and original artwork — including the VoltBuddy character and its pre-rendered 3D sprites — remain with the developer and are protected by applicable copyright and trademark laws, except for open-source components described below.</p>
+  <p>VoltEngine is built with third-party open-source software, including the Kotlin programming language and libraries, the Android Open Source Project, and AndroidX / Jetpack Compose libraries. Those components are used under their respective licenses (including the Apache License 2.0 and their accompanying NOTICE files) and remain the property of their respective copyright holders. Nothing in these Terms limits your rights or the obligations of the developer under those licenses. Where an open-source license requires the availability of source code or license notices for the component concerned, such notices are provided in the app's about/open-source information or in the corresponding distribution package.</p>
+
+  <h2>10. Changes to the Service and these Terms</h2>
+  <p>The developer may update, change or discontinue the Service or any feature at any time. We may revise these Terms from time to time; the updated version will be posted on this page with a new effective date. Material changes will be noted in the app's store listing or release notes where appropriate. Your continued use of the Service after changes take effect constitutes acceptance of the revised Terms.</p>
+
+  <h2>11. Governing law</h2>
+  <p>These Terms are governed by the laws of the Republic of Korea, without regard to its conflict-of-law rules, and without prejudice to any mandatory consumer-protection rights you may have in your country of residence. Any dispute shall be subject to the jurisdiction of the competent courts of the Republic of Korea to the extent permitted by applicable law.</p>
+
+  <h2>12. Severability and entire agreement</h2>
+  <p>If any provision of these Terms is held invalid or unenforceable, the remaining provisions remain in full force and effect, and the invalid provision shall be replaced by a valid provision that most closely reflects its intent. These Terms and the Privacy Policy constitute the entire agreement between you and the developer regarding the Service.</p>
+
+  <div class="contact-card" id="contact">
+    <h2>13. Contact</h2>
+    <p>If you have any questions about these Terms of Use, contact us at:</p>
+    <p class="mail"><a href="mailto:[your-support-email@example.com]">[your-support-email@example.com]</a></p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap barwrap foot">
+    <div>© 2026 VoltEngine. All rights reserved.</div>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
