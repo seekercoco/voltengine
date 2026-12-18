@@ -141,7 +141,7 @@
   <div class="page-head">
     <p class="kicker">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: December 17, 2026 · Applies to the VoltEngine Android app (<code>com.voltengine.app</code>) and this website.</p>
+    <p class="meta">Effective date: December 18, 2026 · Applies to the VoltEngine Android app (<code>com.voltengine.app</code>) and this website.</p>
   </div>
 
   <div class="summary">
@@ -153,11 +153,11 @@
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        <span><strong>Everything stays on your device.</strong> Settings, alarm ranges, charge records, calendar history and VoltBuddy check-in data are stored only in the app's private storage on your phone.</span>
+        <span><strong>Everything stays on your device.</strong> Settings, alarm ranges, charge records, calendar history, monitor summaries and VoltBuddy check-in data are stored only in the app's private storage on your phone. When background monitoring is on, lightweight 1-minute summaries (average power, temperature and RAM usage percentage) are kept in <code>monitor_history.csv</code> for at most 24 hours (capped at 1,440 entries) to draw the Monitor tab's 4h / 10h / 24h charts — with zero external transmission and zero <code>INTERNET</code> permission.</span>
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        <span><strong>No accounts, no ads, no analytics, no trackers.</strong> There is nothing to sign in to and nothing to profile.</span>
+        <span><strong>No accounts, no ads, no analytics, no trackers.</strong> There is nothing to sign in to and nothing to profile. VoltBuddy points, expression packs and Lucky Capsule tickets are free, offline, non-monetary virtual rewards with no cash or cryptocurrency value.</span>
       </li>
     </ul>
   </div>
@@ -170,7 +170,9 @@
   <ul>
     <li><strong>Settings:</strong> your chosen charge range (for example 20%–80%), alarm switches, sound and vibration preferences, theme, language, widget options and other app preferences.</li>
     <li><strong>Charge records and battery readings:</strong> charge sessions, battery percentages, temperature, voltage, wattage readings and timestamps collected while the app monitors charging, used to show the monitor charts, charging history, calendar and estimated battery health.</li>
-    <li><strong>VoltBuddy data:</strong> daily check-in status, points balance, unlocked items and selected look.</li>
+    <li><strong>Monitor summaries (<code>monitor_history.csv</code>):</strong> when background monitoring is on, the app saves a lightweight summary once per minute — average power, temperature and RAM usage percentage — in its private app storage. These summaries are kept for at most 24 hours (capped at 1,440 entries) and are used only to draw the Monitor tab's 4h / 10h / 24h charts. They stay on your device: there is zero external transmission and the app has no <code>INTERNET</code> permission.</li>
+    <li><strong>VoltBuddy data:</strong> daily check-in status, points balance, unlocked items, owned expression packs and selected look, plus Lucky Capsule ticket count, tickets earned per local day and the last-earned timestamp. All of it is kept in the app's private storage on this phone; progression and tickets are stored in an AES-256-GCM encrypted vault whose key lives in the Android keystore and never leaves the device.</li>
+    <li><strong>Nothing from the security &amp; health card:</strong> the screen-lock, biometric-enrolment, developer-option, patch, build, auto-time, battery-optimisation, thermal, notification, uptime and storage values shown in the Check tab are read only to draw that card. They are never written to storage, never included in a backup file and never sent anywhere.</li>
   </ul>
   <p>This information is <strong>stored only on your device</strong>. It is not uploaded, shared, sold or otherwise transmitted to the developer or to any third party. VoltEngine does not contain advertising, analytics or tracking libraries.</p>
 
@@ -192,6 +194,7 @@
     </table>
   </div>
   <p>VoltEngine does <strong>not</strong> request location, contacts, storage, camera, microphone, calendar, SMS, phone or wallet permissions. Battery values are read through the Android battery broadcast and system properties, which require no additional permission.</p>
+  <p>The Check tab's device security &amp; health card reads a small set of system settings each time you open it or press <em>Re-check</em>: whether a screen lock is set, whether biometrics are enrolled (enrolment status only — no fingerprint or face data is accessed and no biometric prompt is ever shown), whether USB debugging or developer options are on, the security-patch date, the build's signing tags, the automatic date/time settings, whether VoltEngine is exempt from battery optimisation, whether battery saver is on, the system thermal status, whether notifications are enabled, the device uptime, the battery temperature and the free storage on the data volume. These values are read in memory, shown on screen, and are <strong>not stored in the app and not transmitted anywhere</strong>; they are gone as soon as you leave the tab. Reading them requires no permission at all.</p>
 
   <h2>5. Device backup &amp; local export</h2>
   <p>If you have enabled Android's system backup on your phone, the Android operating system may include the app's local data in your own device backup (for example to your personal Google account), according to your device settings. VoltEngine itself does not send your data anywhere. You can disable this for the app through your phone's backup settings.</p>
